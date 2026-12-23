@@ -14,6 +14,7 @@ jobs:
       - name: Install Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          export THEOS=$HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
           mkdir -p $HOME/theos/toolchain
           curl -sL https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu20.04.tar.xz | tar -xJ -C $HOME/theos/toolchain/
