@@ -1,18 +1,18 @@
 name: Build
-
 on: [push, workflow_dispatch]
-
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
-        run: brew install ldid dpkg fakeroot
+        run: sudo apt-get update && sudo apt-get install -y ldid dpkg-dev fakeroot perl xz-utils libncurses5 libtinfo5
       - name: Install Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+          mkdir -p $HOME/theos/toolchain
+          curl -sL https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu20.04.tar.xz | tar -xJ -C $HOME/theos/toolchain/
           $HOME/theos/bin/install-sdk latest
       - name: Build tweak
         run: make package FINALPACKAGE=1
