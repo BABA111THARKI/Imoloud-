@@ -1,5 +1,7 @@
 name: Build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -7,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install tools
         run: |
-          sudo apt-get update && sudo apt-get install -y dpkg-dev fakeroot perl xz-utils libncurses5 libtinfo5 libplist-dev libssl-dev pkg-config build-essential
+          sudo apt-get update && sudo apt-get install -y dpkg-dev fakeroot perl xz-utils libncurses5 libtinfo5 libplist-dev libssl-dev pkg-config build-essential apt-utils
           git clone --depth=1 https://github.com/ProcursusTeam/ldid /tmp/ldid
           make -C /tmp/ldid -j4
           sudo make -C /tmp/ldid install
@@ -21,6 +23,21 @@ jobs:
           $HOME/theos/bin/install-sdk latest
       - name: Build tweak
         run: make package FINALPACKAGE=1
+      - name: Make repo
+        run: |
+          mkdir -p repo/debs
+          cp packages/*.deb repo/debs/
+          cd repo
+          dpkg-scanpackages -m debs > Packages
+          bzip2 -kf Packages
+          gzip -kf Packages
+          printf 'Origin: BABA THARKI\nLabel: BABA THARKI\nSuite: stable\nVersion: 1.0\nCodename: ios\nArchitectures: iphoneos-arm iphoneos-arm64\nComponents: main\nDescription: BABA THARKI repo\n' > Release
+          apt-ftparchive release . >> Release
+      - name: Publish repo
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: repo
+          branch: gh-pages
       - name: Upload deb
         uses: actions/upload-artifact@v4
         with:
