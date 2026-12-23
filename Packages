@@ -5,10 +5,10 @@ Maintainer: Me
 Installed-Size: 84
 Depends: mobilesubstrate
 Filename: debs/com.imoloud.tweak_1.0_iphoneos-arm.deb
-Size: 3668
-MD5sum: d62caf1fbd6f56951f0c7be2303ca7c8
-SHA1: 6d2a31230c2b1ed9fcb93918878505650d2151ff
-SHA256: d2296ff705ed909e97890a2b9199c35d5881a5d1556a0830ff5438ac6fb07c60
+Size: 3336
+MD5sum: d9599e86ec9269aaea458874538d24ae
+SHA1: ee79008c869725abde4d885a7ab88bf090986497
+SHA256: 1624598dcc5c408cd8aef0a44408512af54ddac6b4a988c4b530fc8df4519bfd
 Section: Tweaks
 Description: IMO ki limit hata kar awaz unchi karta hai
 Author: Me
