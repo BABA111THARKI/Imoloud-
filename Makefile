@@ -6,6 +6,6 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = LoudMic
 LoudMic_FILES = Tweak.x
 LoudMic_CFLAGS = -fobjc-arc
-LoudMic_FRAMEWORKS = AVFoundation
+LoudMic_FRAMEWORKS = AVFoundation AudioToolbox
 
 include $(THEOS_MAKE_PATH)/tweak.mk
