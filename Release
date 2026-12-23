@@ -1,0 +1,29 @@
+Origin: BABA THARKI
+Label: BABA THARKI
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm iphoneos-arm64
+Components: main
+Description: BABA THARKI repo
+Date: Wed, 23 Dec 2026 05:35:39 +0000
+MD5Sum:
+ 31d8daf2c1f07fa35fb88dae2680ec54              436 Packages
+ 456875468e330d1b6290a1cd568657b7              350 Packages.bz2
+ 567a900563e7e163e79fef267231ea0c              334 Packages.gz
+ d2bfdb7103e3ece361ad5098b13660e0              208 Release
+SHA1:
+ db5aabb98664db0b701bc0f4fd498ad949aed359              436 Packages
+ ff2f7e05fceac12eedc502655b50653ae1786df7              350 Packages.bz2
+ 5745bf52526e6a841070d50cecf2563118ac5967              334 Packages.gz
+ a0b9fd49e63de3cbaef428cea5aae4e6182d34b9              208 Release
+SHA256:
+ 85f5196d6419e9bfe63d296f673dc129794175ca46ffa4f41f4b0540ab02c6ee              436 Packages
+ 160ecb1a33eea4964fdcef201997eec2979abff9a3ebb734a2c710d3cfb18e05              350 Packages.bz2
+ 798f7138733e76f5386b6a7e1c3edc55b26b6f68dfd7ea6bff685b44f2b3077a              334 Packages.gz
+ 9b9cab0f97a29484c02c4a17d09a82e2f3ab2301e287fa009e5177f532123382              208 Release
+SHA512:
+ a9fad3b9f1c086834c18fe4e66f098d28cfca6830e2b184c9b0f120054db944108213d2c26bb6908add73c07cb46a1ec5d6a97f2529df1d01120362f45568bc4              436 Packages
+ 441f24f07c9fca52f3c0b3a158fbeb513363cc06a090e79b5738ac6cad103c5e6fe8d67e508f7857b8a00d38e8dee8f9ab4bacc856ccaaf9403f968e82b35b68              350 Packages.bz2
+ 35c8dd18fa75f56f9aae00858cd33febb3a2ad57d42eab80c1bd6c37b286b958e74d61e89375dce51345b5c71a3cd0013798ab4572f7a4543dafbaf5b796a70d              334 Packages.gz
+ d533c581ee04d702deb43d53dd3f23c6e18f48ede1756df5d6d95efbda559c31ba3ce62ba099d8c8728ce5dcb4bce6ecc332f4d784983bfae6ca28beda3b173b              208 Release
