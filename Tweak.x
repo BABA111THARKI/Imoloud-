@@ -1,21 +1,13 @@
 #import <AVFoundation/AVFoundation.h>
 #import <AudioToolbox/AudioToolbox.h>
+#import <math.h>
 
-static float gainValue = 3.0f;
-
-static void loadPrefs(void) {
-    NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:@"/var/mobile/Library/Preferences/com.babatharki.loudmic.plist"];
-    NSNumber *g = prefs[@"gain"];
-    if (g) gainValue = [g floatValue];
-    if (gainValue < 1.0f) gainValue = 1.0f;
-    if (gainValue > 10.0f) gainValue = 10.0f;
-}
-
-static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef userInfo) {
-    loadPrefs();
-}
+static float gainValue = 4.0f;
 
 %hook AVAudioSession
+- (BOOL)setMode:(AVAudioSessionMode)mode error:(NSError **)error {
+    return %orig(AVAudioSessionModeMeasurement, error);
+}
 - (BOOL)setActive:(BOOL)active error:(NSError **)error {
     BOOL r = %orig;
     if ([self isInputGainSettable]) {
@@ -23,15 +15,19 @@ static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
     }
     return r;
 }
-
-- (BOOL)setMode:(AVAudioSessionMode)mode error:(NSError **)error {
-    return %orig(AVAudioSessionModeMeasurement, error);
-}
 %end
+
+%hookf(OSStatus, AudioUnitSetProperty, AudioUnit inUnit, AudioUnitPropertyID inID, AudioUnitScope inScope, AudioUnitElement inElement, const void *inData, UInt32 inDataSize) {
+    if (inID == kAUVoiceIOProperty_BypassVoiceProcessing) {
+        UInt32 bypass = 1;
+        return %orig(inUnit, inID, inScope, inElement, &bypass, sizeof(bypass));
+    }
+    return %orig;
+}
 
 %hookf(OSStatus, AudioUnitRender, AudioUnit inUnit, AudioUnitRenderActionFlags *ioActionFlags, const AudioTimeStamp *inTimeStamp, UInt32 inOutputBusNumber, UInt32 inNumberFrames, AudioBufferList *ioData) {
     OSStatus r = %orig;
-    if (r != noErr || inOutputBusNumber != 1 || !ioData || gainValue <= 1.0f) return r;
+    if (r != noErr || inOutputBusNumber != 1 || !ioData) return r;
 
     AudioStreamBasicDescription fmt;
     UInt32 size = sizeof(fmt);
@@ -47,19 +43,14 @@ static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
             float *samples = (float *)buf->mData;
             UInt32 count = buf->mDataByteSize / sizeof(float);
             for (UInt32 i = 0; i < count; i++) {
-                float v = samples[i] * gainValue;
-                if (v > 1.0f) v = 1.0f;
-                if (v < -1.0f) v = -1.0f;
-                samples[i] = v;
+                samples[i] = tanhf(samples[i] * gainValue);
             }
         } else {
             int16_t *samples = (int16_t *)buf->mData;
             UInt32 count = buf->mDataByteSize / sizeof(int16_t);
             for (UInt32 i = 0; i < count; i++) {
-                int32_t v = (int32_t)(samples[i] * gainValue);
-                if (v > 32767) v = 32767;
-                if (v < -32768) v = -32768;
-                samples[i] = (int16_t)v;
+                float v = tanhf((samples[i] / 32768.0f) * gainValue);
+                samples[i] = (int16_t)(v * 32767.0f);
             }
         }
     }
@@ -67,7 +58,5 @@ static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
 }
 
 %ctor {
-    loadPrefs();
-    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, prefsChanged, CFSTR("com.babatharki.loudmic/changed"), NULL, CFNotificationSuspensionBehaviorCoalesce);
     %init;
 }
