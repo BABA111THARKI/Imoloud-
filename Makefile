@@ -3,9 +3,9 @@ ARCHS = arm64
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = LoudMic
-LoudMic_FILES = Tweak.x
-LoudMic_CFLAGS = -fobjc-arc
-LoudMic_FRAMEWORKS = AVFoundation AudioToolbox
+TWEAK_NAME = ImoLoud
+ImoLoud_FILES = Tweak.x
+ImoLoud_CFLAGS = -fobjc-arc
+ImoLoud_FRAMEWORKS = AVFoundation AudioToolbox
 
 include $(THEOS_MAKE_PATH)/tweak.mk
