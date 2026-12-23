@@ -1,16 +1,16 @@
-Package: com.loudmic.tweak
+Package: com.imoloud.tweak
 Version: 1.0
 Architecture: iphoneos-arm
 Maintainer: Me
 Installed-Size: 84
 Depends: mobilesubstrate
-Filename: debs/com.loudmic.tweak_1.0_iphoneos-arm.deb
-Size: 3650
-MD5sum: 308b981f38d7278d3f62bb5b347e375d
-SHA1: 1ec247f1fe9b05c9eb7efc27479ab10699e12a07
-SHA256: 9b77cc2498a1b42e6e99c280acec3464ba3ad016dd810ba39849178d7035d120
+Filename: debs/com.imoloud.tweak_1.0_iphoneos-arm.deb
+Size: 3664
+MD5sum: 82d8a8a698e9fc9f4ea8a26e92b26c8a
+SHA1: 877ba12e04a8326c78126c72f4899af9a714bd56
+SHA256: fde2552ea5bb918b722e912779e04d99f947effe1e4805c2966d37b5c8211cf3
 Section: Tweaks
-Description: Mic ki awaz khuli rakhta hai
+Description: IMO ki limit hata kar awaz unchi karta hai
 Author: Me
-Name: LoudMic
+Name: ImoLoud
 
