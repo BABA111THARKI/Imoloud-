@@ -23,6 +23,10 @@ static void prefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
     }
     return r;
 }
+
+- (BOOL)setMode:(AVAudioSessionMode)mode error:(NSError **)error {
+    return %orig(AVAudioSessionModeMeasurement, error);
+}
 %end
 
 %hookf(OSStatus, AudioUnitRender, AudioUnit inUnit, AudioUnitRenderActionFlags *ioActionFlags, const AudioTimeStamp *inTimeStamp, UInt32 inOutputBusNumber, UInt32 inNumberFrames, AudioBufferList *ioData) {
