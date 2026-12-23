@@ -1,8 +1,8 @@
-Package: com.loudmic.tweak
-Name: LoudMic
+Package: com.imoloud.tweak
+Name: ImoLoud
 Version: 1.0
 Architecture: iphoneos-arm
-Description: Mic ki awaz khuli rakhta hai
+Description: IMO ki limit hata kar awaz unchi karta hai
 Maintainer: Me
 Author: Me
 Section: Tweaks
