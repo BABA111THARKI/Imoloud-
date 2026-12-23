@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>label</key>
+		<string>LoudMic</string>
+		<key>isController</key>
+		<true/>
+	</dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Mic Gain</string>
+			<key>footerText</key>
+			<string>1 = normal awaz. 10 = sab se zyada tez, awaz phategi.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>key</key>
+			<string>gain</string>
+			<key>defaults</key>
+			<string>com.babatharki.loudmic</string>
+			<key>default</key>
+			<real>3</real>
+			<key>min</key>
+			<real>1</real>
+			<key>max</key>
+			<real>10</real>
+			<key>showValue</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.babatharki.loudmic/changed</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>LoudMic</string>
+</dict>
+</plist>
