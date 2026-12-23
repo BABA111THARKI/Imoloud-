@@ -6,24 +6,24 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
 Description: BABA THARKI repo
-Date: Wed, 23 Dec 2026 07:05:08 +0000
+Date: Wed, 23 Dec 2026 07:09:43 +0000
 MD5Sum:
- 45d89d0f9a9da5044065ee7e9732d4cc              450 Packages
- ab185c6f5f935cfadeebdd0735362c7d              358 Packages.bz2
- a7b1002f879bf922703d791c1c56ba27              343 Packages.gz
- 98cdac2805a35a7d292d249f576f22b4              208 Release
+ 245f57bc38df2e8ee2db514e8d5e6e44              450 Packages
+ 89ad1c7f798ad3a07f3cc12f5ae7db77              362 Packages.bz2
+ 9dfef7c84673463233ffb78994b60910              344 Packages.gz
+ 9244965cab800be38ef89fa887c49397              208 Release
 SHA1:
- 042cc6fac96cc6561c7b58cf6f2d3b2edb69f6f6              450 Packages
- 88c21c8c879ae1cde5ec7872dccaa4a81d96b76f              358 Packages.bz2
- 06e3ee3699fee65a936c6af7a20fb46dd87f84ff              343 Packages.gz
- ff5061baa085bcc40f0eb5e10118f82e9ce42bf3              208 Release
+ d9b3753e5e4ed81308537c1af36c8e4dead5d747              450 Packages
+ 30ea78d480f18be0e1b5bfaf93d02cdffcedd4a9              362 Packages.bz2
+ 6d781158254676153e753440376588fb24a6dd14              344 Packages.gz
+ 6027b50fe5d47399d787fa24f22e101e9d0cb13a              208 Release
 SHA256:
- 7ea3367624aa616095586bb8893deba0231e2310392059cc29579a669041e4c8              450 Packages
- aa7601c4e2dd8b7751a148629ad533383c747ce0f30ce875e5361083699ad9c2              358 Packages.bz2
- 1c86139dbdc9d219f48bc1c2ac13d7f5cb49a1ed2de38c454d51963f5e160dd4              343 Packages.gz
- 71315918d5a613e8c37e8347c633c79f45d887c148d718da8c130ba9923c9f6a              208 Release
+ b8b675b8f56b9ba5996886c3714e823ab19a39c81d15064bc22bf3499a29d861              450 Packages
+ d4986af32b7de01ef2cbc904f3bd2dd9079e258515214f7333d4cea8fa1673da              362 Packages.bz2
+ 2b60111b960f50436d3da2a60301ef8d5f4a4a283b099bb215ae7720f0d8f375              344 Packages.gz
+ 845d137d6474d6aff6bffee59ae1d22ee374987108a9df1231d29fcbec2bcbb2              208 Release
 SHA512:
- 135a31938fa84a35ee80c8b067f1287d2b8575cc40714b8fd0571dd7ec86e939c3917b35e724ba6f106669fe327d558e1aed849619565eab22e42f125bc71f6b              450 Packages
- ee2aea82e7136b373a33de30b32488fed3b526b5b86586f69c04dd2118f811900187d61d87a9786d0dcc31cd1db0d40d00a33f81ca615b1782f7b963f972bb16              358 Packages.bz2
- 8d378fa991c90659b2da255594a80515b2b5b0fe4c32c31fbd77814b46cd6b8e5c8800242e84fd63396d24cd7590dabf375c145fcdce52bab8015284917ab5d3              343 Packages.gz
- c362026a8bd099c91d68fd9bbd70c32dd86f298fd39c4adc322de6136c065900632cdf8a9952b165a305931bf918470da7eacd11df94e0d3357ab4a51318bc9a              208 Release
+ 83788d2fe90427c634da5eab2e1da855284e0ab9b7931a569554a333c09032df75bbbc3def3fd84c26760fa42846a8cb975da7b0fd3a673df8879a56d4751551              450 Packages
+ 78b5e7d3e14ba0a58dd8910c29d68a3f1956f8c2b8b4cd29ab1dfd299e3ab9b67dacd3422f3f3c273639d1ec474051eb75874d18ac54bd6a5fb7bb731f553ef0              362 Packages.bz2
+ ec1c00c5850e87065cf68f23dd9e4e5b7f65127fc6e931e101b48b9ce52cbfb3fd846fafb8a17272be7ffc7ba6a82fba34e3912a0b58c7caad0d19cafb74cd48              344 Packages.gz
+ e1282c20a80abe8d3f620da6eec46d34cbab2cb658a7e9a98fbbfc2d27073e09c1a0844e1558737fc0efdc1f822ac20865225c4ff1aee583024d046d94264d88              208 Release
