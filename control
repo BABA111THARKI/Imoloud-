@@ -1,0 +1,9 @@
+Package: com.loudmic.tweak
+Name: LoudMic
+Version: 1.0
+Architecture: iphoneos-arm
+Description: Mic ki awaz khuli rakhta hai
+Maintainer: Me
+Author: Me
+Section: Tweaks
+Depends: mobilesubstrate
